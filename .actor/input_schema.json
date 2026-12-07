@@ -1,0 +1,144 @@
+{
+  "title": "Hacker News & Show HN Pain-Point & Trend Radar Input",
+  "description": "Scan Hacker News (Show HN, Ask HN, Front Page, Stories, and Comments) via the official Algolia HN Search API for B2B pain points, product launches, competitor mentions, and tech trends.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "queries": {
+      "title": "Search Queries / Topic Keywords",
+      "type": "array",
+      "description": "Keywords or phrases to monitor (e.g., 'ai agent', 'mcp', 'devtools', 'workflow automation'). Leave empty to scan the broad Hacker News feed for the selected feedTypes.",
+      "editor": "stringList",
+      "default": [
+        "ai agent",
+        "mcp",
+        "devtools"
+      ],
+      "prefill": [
+        "ai agent",
+        "mcp",
+        "devtools"
+      ]
+    },
+    "competitorKeywords": {
+      "title": "Competitor / Brand Watchlist (Optional)",
+      "type": "array",
+      "description": "Optional competitor product names or brands to monitor for launches, migrations, and 'alternative to' discussions (e.g., 'cursor', 'supabase', 'vercel').",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "feedTypes": {
+      "title": "Hacker News Feed Types",
+      "type": "array",
+      "description": "Which Hacker News Algolia tags to query: show_hn, ask_hn, front_page, story, comment, launch_hn.",
+      "editor": "stringList",
+      "default": [
+        "show_hn",
+        "ask_hn"
+      ],
+      "prefill": [
+        "show_hn",
+        "ask_hn"
+      ]
+    },
+    "timeWindowHours": {
+      "title": "Time Window (Hours)",
+      "type": "integer",
+      "description": "Lookback window in hours using Algolia created_at_i filter (0 = all time, 168 = 7 days, 720 = 30 days).",
+      "editor": "number",
+      "default": 168,
+      "minimum": 0,
+      "maximum": 8760
+    },
+    "minPoints": {
+      "title": "Minimum Points",
+      "type": "integer",
+      "description": "Minimum Hacker News upvote points required (0-5000).",
+      "editor": "number",
+      "default": 5,
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "minComments": {
+      "title": "Minimum Comments",
+      "type": "integer",
+      "description": "Minimum comment count required for stories (0-5000).",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "onlyPainPoints": {
+      "title": "Only Emit B2B Pain-Point Signals",
+      "type": "boolean",
+      "description": "When enabled, filters output to signals with detected pain-point/friction phrases or painScore >= 25.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "includeTopComments": {
+      "title": "Enrich Top Stories with Thread Comments",
+      "type": "boolean",
+      "description": "Fetch /api/v1/items/{id} for the top ranked stories to extract Zero-PII community pain-point and feature-request excerpts.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "maxCommentEnrichments": {
+      "title": "Max Stories for Comment Enrichment",
+      "type": "integer",
+      "description": "Maximum number of top stories to enrich with thread comments when includeTopComments is enabled (0-20).",
+      "editor": "number",
+      "default": 5,
+      "minimum": 0,
+      "maximum": 20
+    },
+    "sortBy": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Sort mode for returned Hacker News signals.",
+      "editor": "select",
+      "enum": [
+        "signal_score_desc",
+        "pain_score_desc",
+        "points_desc",
+        "comments_desc",
+        "newest_desc"
+      ],
+      "enumTitles": [
+        "Highest Signal Score First",
+        "Highest B2B Pain Score First",
+        "Most Upvotes (Points) First",
+        "Most Comments First",
+        "Newest First"
+      ],
+      "default": "signal_score_desc"
+    },
+    "maxResultsPerQuery": {
+      "title": "Max Results Per Query",
+      "type": "integer",
+      "description": "Algolia hitsPerPage per query/feed call (1-100).",
+      "editor": "number",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "maxOutputItems": {
+      "title": "Max Output Signals",
+      "type": "integer",
+      "description": "Maximum number of deduplicated Hacker News signals to emit to the dataset (1-200).",
+      "editor": "number",
+      "default": 40,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "maxBudgetCents": {
+      "title": "Soft Budget Cap (USD Cents, 0 = Platform Default)",
+      "type": "integer",
+      "description": "Optional soft PPE spending cap in USD cents (e.g., 25 = $0.25). Leave 0 to inherit Apify platform spending limit.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 100000
+    }
+  }
+}

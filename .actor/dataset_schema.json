@@ -1,0 +1,93 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Hacker News & Show HN Pain-Point, Launch & Trend Signals",
+      "transformation": {
+        "fields": [
+          "hn_object_id",
+          "feed_category",
+          "signal_type",
+          "signal_score",
+          "signal_tier",
+          "pain_score",
+          "points",
+          "num_comments",
+          "title",
+          "story_domain",
+          "matched_competitors",
+          "matched_pain_phrases",
+          "topic_clusters",
+          "created_at",
+          "hn_url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "hn_object_id": {
+            "label": "HN ID",
+            "format": "text"
+          },
+          "feed_category": {
+            "label": "Feed",
+            "format": "text"
+          },
+          "signal_type": {
+            "label": "Signal Type",
+            "format": "text"
+          },
+          "signal_score": {
+            "label": "Signal Score",
+            "format": "number"
+          },
+          "signal_tier": {
+            "label": "Tier",
+            "format": "text"
+          },
+          "pain_score": {
+            "label": "Pain Score",
+            "format": "number"
+          },
+          "points": {
+            "label": "Points",
+            "format": "number"
+          },
+          "num_comments": {
+            "label": "Comments",
+            "format": "number"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "story_domain": {
+            "label": "Domain",
+            "format": "text"
+          },
+          "matched_competitors": {
+            "label": "Competitors",
+            "format": "array"
+          },
+          "matched_pain_phrases": {
+            "label": "Pain Signals",
+            "format": "array"
+          },
+          "topic_clusters": {
+            "label": "Topics",
+            "format": "array"
+          },
+          "created_at": {
+            "label": "Created (UTC)",
+            "format": "text"
+          },
+          "hn_url": {
+            "label": "HN Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

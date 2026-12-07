@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "hn-signal-radar-mcp",
+  "title": "Hacker News & Show HN Pain-Point, Launch & Trend Radar MCP",
+  "description": "Extract B2B pain points, Show HN / Launch HN product launches, competitor mentions, and tech trend signals from Hacker News via the official Algolia HN Search API (hn.algolia.com/api/v1) with Zero-PII compliance, Pay-Per-Event billing, and MCP stdio server.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

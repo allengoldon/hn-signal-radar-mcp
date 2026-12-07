@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "currency": "USD",
+  "pricingModel": "PAY_PER_EVENT",
+  "events": [
+    {
+      "eventName": "apify-actor-start",
+      "title": "Actor Run Start",
+      "description": "Charged once when a Hacker News & Show HN Signal Radar run initializes.",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    },
+    {
+      "eventName": "hn-algolia-query",
+      "title": "Algolia HN Official API Call",
+      "description": "Charged per official HTTPS GET call to hn.algolia.com/api/v1 (search, search_by_date, or items).",
+      "priceUsd": 0.002,
+      "priceMicroUsd": 2000
+    },
+    {
+      "eventName": "hn-signal-emitted",
+      "title": "Scored HN Signal Record Emitted",
+      "description": "Charged per deduplicated, Zero-PII, pain/trend-scored Hacker News signal emitted to output.",
+      "priceUsd": 0.004,
+      "priceMicroUsd": 4000
+    }
+  ]
+}
