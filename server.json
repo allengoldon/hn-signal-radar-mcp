@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.allengoldon/hn-signal-radar-mcp",
+  "title": "Hacker News & Show HN B2B Signal Radar MCP",
+  "description": "Queries Algolia Hacker News API v1 for Show HN launches and B2B pain points without PII.",
+  "version": "0.1.1",
+  "websiteUrl": "https://apify.com/devpulse_labs/hn-signal-radar-mcp",
+  "repository": {
+    "url": "https://github.com/allengoldon/hn-signal-radar-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?actors=devpulse_labs/hn-signal-radar-mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <APIFY_TOKEN> from apify.com",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {apify_token}",
+          "variables": {
+            "apify_token": {
+              "description": "Apify API token",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
