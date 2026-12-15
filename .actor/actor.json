@@ -13,5 +13,14 @@
   "storages": {
     "dataset": "./dataset_schema.json"
   },
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "seoTitle": "Hacker News & Show HN Pain-Point Trend Radar MCP",
+  "seoDescription": "Zero-config Hacker News MCP querying official Algolia HN Search API for B2B pain points, Show HN launches, and competitor signals with no API keys.",
+  "categories": [
+    "MCP_SERVER",
+    "MARKETING",
+    "LEAD_GENERATION",
+    "AI"
+  ],
+  "readme": "../README.md"
 }

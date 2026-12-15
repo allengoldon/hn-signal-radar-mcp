@@ -49,7 +49,8 @@
       "editor": "number",
       "default": 168,
       "minimum": 0,
-      "maximum": 8760
+      "maximum": 8760,
+      "prefill": 168
     },
     "minPoints": {
       "title": "Minimum Points",
@@ -129,7 +130,8 @@
       "editor": "number",
       "default": 40,
       "minimum": 1,
-      "maximum": 200
+      "maximum": 200,
+      "prefill": 40
     },
     "maxBudgetCents": {
       "title": "Soft Budget Cap (USD Cents, 0 = Platform Default)",
