@@ -1,5 +1,7 @@
 # Hacker News & Show HN Pain-Point, Launch & Trend Radar MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-allengoldon-hn-signal-radar-mcp-a954d5fe/badge.svg)](https://www.tensorblock.co/mcp/servers/github-allengoldon-hn-signal-radar-mcp-a954d5fe)
+
 Extract **B2B pain points, Show HN / Launch HN product launches, competitor mentions, and emerging tech trend signals** from **Hacker News** using **100% official, free, unauthenticated Algolia HN Search API v1 endpoints** (`hn.algolia.com/api/v1`) — packaged as an **Apify Store Actor (Pay-Per-Event)**, standalone Python CLI, and **Model Context Protocol (MCP)** stdio server.
 
 > **Run 24×7 Hosted or Upgrade Your Workflow:**
