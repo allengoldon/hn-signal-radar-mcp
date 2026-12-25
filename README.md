@@ -1,14 +1,12 @@
 # Hacker News & Show HN Pain-Point, Launch & Trend Radar MCP
 
-Extract **B2B pain points, Show HN / Launch HN product launches, competitor mentions, and emerging tech trend signals** from **Hacker News** using **100% official, free, unauthenticated Algolia HN Search API v1 endpoints** (`hn.algolia.com/api/v1`) — packaged as an **Apify Store Actor (Pay-Per-Event)**, standalone Python CLI, and **Model Context Protocol (MCP)** stdio server.
+**Extract B2B pain points, Show HN / Launch HN launches, competitor mentions, and tech trend signals directly from the official Algolia Hacker News Search API v1 (`hn.algolia.com/api/v1`) with deterministic `0–100` scoring — zero scraping, zero PII, zero API keys.**
 
-> **Run 24×7 Hosted or Upgrade Your Workflow:**
-> - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/hn-signal-radar-mcp`)](https://apify.com/devpulse_labs/hn-signal-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/hn-signal-radar-mcp) · [GitHub Source](https://github.com/allengoldon/hn-signal-radar-mcp)
-> - **Build Your Own Hardened Market-Intel & Pain-Point MCP Servers?** → [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit)
-> - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
-> - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
+| ☁️ Try Hosted Cloud MCP (24×7) | ⚡ Run Zero-Install via `uvx` | 📄 White-Label Preview & Starter Kit |
+| --- | --- | --- |
+| [**Launch on Apify Cloud MCP →**](https://mcp.apify.com/?actors=devpulse_labs/hn-signal-radar-mcp)<br>[Apify Store (`devpulse_labs`)](https://apify.com/devpulse_labs/hn-signal-radar-mcp) | [**Copy `.vscode/mcp.json` & `uvx` →**](#quick-start-zero-install-uvx--ide-mcp-setup)<br>[GitHub Source](https://github.com/allengoldon/hn-signal-radar-mcp) | [**Preview White-Label Agency PDF (`Cmd/Ctrl+P`) →**](https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html)<br>[**Buy MCP Starter Kit ($29/$49)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) · [**All-Access ($99/$149)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) |
 
-Built for **SaaS founders, product managers, GTM/competitive intelligence teams, VC analysts, and AI research agents** who want structured market-validation and pain-point signals without scraping HTML, managing API keys, or exposing personal user PII.
+> **Free Browser Sandboxes, Playbook & CI Gate:** [**Free MCP Client Sandbox Tester**](https://allengoldon.github.io/mcp-client-sandbox-tester/) · [**Free MCP Config Studio**](https://allengoldon.github.io/mcp-config-studio/) · [**MCP Server SSRF & DNS-Pinning Production Guide**](https://allengoldon.github.io/guides/mcp-server-ssrf-dns-pinning-production-guide.html) · [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
 
 ---
 
@@ -42,31 +40,99 @@ Sample `HN_TREND_BRIEF.md` Top Scored Signals:
 
 ---
 
-## Key Capabilities
+## Quick Start: Zero-Install `uvx` & IDE MCP Setup
 
-- **100% Official Free Public JSON API (`hn.algolia.com/api/v1`):**
-  - `https://hn.algolia.com/api/v1/search` (relevance-ranked stories, Show HN, Ask HN, comments)
-  - `https://hn.algolia.com/api/v1/search_by_date` (chronological real-time feed monitoring)
-  - `https://hn.algolia.com/api/v1/items/{id}` (optional thread comment tree enrichment for top-ranked stories)
-- **Deterministic B2B Pain-Point & Commercial Intent Engine:**
-  - Detects explicit buyer/builder friction across 5 categories: `alternative_seeking`, `migration_churn`, `unmet_need`, `workflow_friction`, and `cost_pricing_pain`.
-  - Scores each item on `pain_score` (0–100), `traction_score` (0–100), `recency_score` (0–100), and unified `signal_score` (0–100) with tiers (`hot`, `strong`, `notable`, `watch`).
-- **Competitor Watch & Topic Clustering:**
-  - Monitors custom `competitorKeywords` with word-boundary matching and tracks share-of-voice across Show HN, Ask HN, and comment threads.
-  - Tags stories across deterministic clusters: `ai_agents_mcp`, `devtools_infra`, `b2b_saas`, `security_compliance`, `data_engineering`, `fintech_payments`, and `open_source`.
-- **Executive Markdown Brief (`HN_TREND_BRIEF.md`):**
-  - Produces a clean, decision-ready Markdown brief summarizing topic distributions, B2B pain categories, competitor mentions, top signal tables, and top community feedback excerpts.
-- **Strict Zero-PII Compliance:**
-  - Never emits HN author usernames, personal emails, telephone numbers, or IP addresses.
-  - Strips HTML tags, unescapes entities, redacts emails (`[REDACTED_EMAIL]`) and phone numbers (`[REDACTED_PHONE]`), and removes URL tracking parameters (`utm_*`, `fbclid`, `gclid`, `ref`).
-- **SSRF-Hardened Networking:**
-  - Enforces HTTPS-only connections strictly to `hn.algolia.com` on port 443, rejects embedded credentials and raw IP literals, blocks loopback/RFC1918/CGNAT/link-local/IMDS IP resolutions, validates redirects, and caps responses at 25 MiB.
-- **Exact Micro-USD PPE Billing:**
-  - Implements Apify Pay-Per-Event (PPE) accounting with `math.isfinite()` protection for Unlimited platform runs (`float('inf')` / `NaN`) and graceful soft-stopping under finite budget caps.
+No third-party dependencies required for local CLI or MCP mode (Python 3.9+ standard library only).
+
+### 1. Run Immediately via `uvx` (Zero Clone)
+
+```bash
+# Scan B2B pain points & competitor mentions on Hacker News via uvx
+uvx --from git+https://github.com/allengoldon/hn-signal-radar-mcp \
+  hn-signal-radar-mcp \
+  --queries "workflow automation,alternative to" \
+  --feed-types "ask_hn,show_hn" \
+  --sort-by pain_score_desc \
+  --format markdown
+
+# Local CLI run exporting JSON + HN_TREND_BRIEF.md
+python3 -B -m src.main \
+  --queries "workflow automation,alternative to" \
+  --competitors "zapier,n8n" \
+  --feed-types "ask_hn,show_hn,comment" \
+  --time-window-hours 720 \
+  --include-top-comments \
+  --format markdown \
+  --output-json ./out/hn_signals.json \
+  --output-md ./out/HN_TREND_BRIEF.md
+```
+
+### 2. VS Code (`.vscode/mcp.json`)
+
+```json
+{
+  "servers": {
+    "hn-signal-radar": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/allengoldon/hn-signal-radar-mcp",
+        "hn-signal-radar-mcp",
+        "--mcp"
+      ]
+    }
+  }
+}
+```
+
+### 3. Claude Desktop / Cursor / Windsurf (`mcp.json`)
+
+```json
+{
+  "mcpServers": {
+    "hn-signal-radar": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/allengoldon/hn-signal-radar-mcp",
+        "hn-signal-radar-mcp",
+        "--mcp"
+      ]
+    }
+  }
+}
+```
+
+### 4. Hosted Cloud MCP (24×7 Zero-Maintenance)
+
+- **One-Click Cloud MCP:** [`https://mcp.apify.com/?actors=devpulse_labs/hn-signal-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/hn-signal-radar-mcp)
+- **Apify Store Actor:** [`https://apify.com/devpulse_labs/hn-signal-radar-mcp`](https://apify.com/devpulse_labs/hn-signal-radar-mcp)
 
 ---
 
-## Pay-Per-Event (PPE) Pricing
+## Free CLI/MCP vs. Commercial Production Kits ($29–$49 / $99–$149 Bundle)
+
+| Capability | Free Open-Source CLI & MCP (MIT) | [MCP Production Starter Kit ($29 Starter / $49 Pro)](https://havsoul.gumroad.com/l/mcp-production-starter-kit) | [DevPulse All-Access Bundle ($99 Solo / $149 Team)](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) |
+| --- | :---: | :---: | :---: |
+| Live Algolia HN Search pain-point, Show HN & competitor JSON + MD | ✅ | ✅ | ✅ |
+| `uvx` Stdio MCP Server + Apify Cloud MCP integration | ✅ | ✅ | ✅ |
+| **5 Hardened Python & TypeScript MCP Server Templates (DNS-Pinned SSRF + PPE Guards)** | — | ✅ | ✅ |
+| **White-label Print/PDF Audit Templates + GEO/SEO & OpsGuard Automation Packs** ([Live Preview](https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html)) | — | — | ✅ |
+| **All 10+ Engineering, GEO/SEO, DevSecOps, FinOps & MCP Starter Kits (Save 60%+)** | — | — | ✅ |
+| **Pricing Model** | Free (MIT) / Pay-Per-Event on Apify | **One-time purchase (Commercial source license)** | **One-time purchase (All future v1.x updates)** |
+
+---
+
+## Key Capabilities
+
+- **100% Official Free Public JSON API (`hn.algolia.com/api/v1`):** Queries `/search`, `/search_by_date`, and `/items/{id}` (optional thread comment tree enrichment).
+- **Deterministic B2B Pain-Point & Competitor Watch:** Detects friction across `alternative_seeking`, `migration_churn`, `unmet_need`, `workflow_friction`, and `cost_pricing_pain`; tags stories across `ai_agents_mcp`, `devtools_infra`, `b2b_saas`, `security_compliance`, `data_engineering`, `fintech_payments`, and `open_source`.
+- **Zero-PII & SSRF Hardening:** Never emits HN author usernames, emails, phones, or IPs; strips tracking parameters (`utm_*`, `fbclid`, `gclid`); restricts HTTPS port `443` strictly to `hn.algolia.com` with 25 MiB response caps.
+
+---
+
+## Pay-Per-Event (PPE) Pricing & Input Configuration
 
 | Event Name | Description | Unit Price (USD) |
 | --- | --- | ---: |
@@ -74,100 +140,25 @@ Sample `HN_TREND_BRIEF.md` Top Scored Signals:
 | `hn-algolia-query` | Charged per official API call to `hn.algolia.com/api/v1` | `$0.002` |
 | `hn-signal-emitted` | Charged per deduplicated, scored HN signal emitted | `$0.004` |
 
-Example run (3 queries × 2 feed types = 6 API calls, 20 signals emitted): `$0.005 + 6 × $0.002 + 20 × $0.004 = $0.097`.
-
----
-
-## Input Configuration
+Example run (6 API calls + 20 signals emitted): `$0.005 + 6 × $0.002 + 20 × $0.004 = $0.097`.
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
-| `queries` | stringList | `["ai agent", "mcp", "devtools"]` | Search keywords/topics. Pass `[]` to scan broad feeds. |
-| `competitorKeywords` | stringList | `[]` | Optional competitor names/brands to track and tag. |
-| `feedTypes` | stringList | `["show_hn", "ask_hn"]` | Feed tags: `show_hn`, `ask_hn`, `launch_hn`, `front_page`, `story`, `comment`. |
-| `timeWindowHours` | integer | `168` | Lookback window in hours (`0` = all time, `168` = 7 days). |
-| `minPoints` | integer | `5` | Minimum HN upvote points required (`0`–`5000`). |
-| `minComments` | integer | `0` | Minimum HN comment count required (`0`–`5000`). |
-| `onlyPainPoints` | boolean | `false` | Filter results to signals with pain-point triggers or `painScore >= 25`. |
-| `includeTopComments` | boolean | `false` | Fetch `/api/v1/items/{id}` for top stories to extract Zero-PII community pain excerpts. |
-| `maxCommentEnrichments` | integer | `5` | Max top stories to enrich with thread comments (`0`–`20`). |
-| `sortBy` | string | `"signal_score_desc"` | `signal_score_desc`, `pain_score_desc`, `points_desc`, `comments_desc`, `newest_desc`. |
-| `maxResultsPerQuery` | integer | `25` | Algolia `hitsPerPage` per query (`1`–`100`). |
-| `maxOutputItems` | integer | `40` | Max deduplicated signals emitted (`1`–`200`). |
-| `maxBudgetCents` | integer | `0` | Optional soft spending cap in USD cents (`0` inherits Apify platform limit). |
+| `queries` / `competitorKeywords` | stringList | `["ai agent","mcp","devtools"]` / `[]` | Search keywords and optional competitor brands to track. |
+| `feedTypes` / `timeWindowHours` | stringList / integer | `["show_hn","ask_hn"]` / `168` | Feed tags and lookback window in hours (`0` = all time). |
+| `minPoints` / `onlyPainPoints` | integer / boolean | `5` / `false` | Upvote threshold and explicit pain-point filter. |
+| `includeTopComments` / `maxOutputItems` | boolean / integer | `false` / `40` | Thread comment enrichment toggle and max emitted signals (`1–200`). |
+| `sortBy` / `maxBudgetCents` | string / integer | `"signal_score_desc"` / `0` | Sort order and optional soft budget cap in USD cents. |
 
----
+### Exposed MCP Tools & Resources
 
-## Output Artifacts
-
-1. **Dataset (`items`):** Deduplicated Zero-PII signal objects with `hn_object_id`, `story_id`, `item_kind`, `feed_category`, `signal_type`, `title`, `hn_url`, `external_url`, `story_domain`, `created_at`, `age_hours`, `points`, `num_comments`, `comments_per_point`, `signal_score`, `signal_tier`, `pain_score`, `traction_score`, `recency_score`, `score_breakdown`, `matched_queries`, `matched_feeds`, `matched_competitors`, `matched_pain_phrases`, `pain_categories`, `topic_clusters`, `summary_excerpt`, and `top_pain_comments`.
-2. **Key-Value Store `OUTPUT`:** Full JSON execution summary, topic/pain/competitor distributions, API telemetry, PPE billing breakdown, and emitted signals.
-3. **Key-Value Store `HN_TREND_BRIEF.md`:** Executive Markdown trend & pain-point brief.
-
----
-
-## Local CLI Usage
-
-No third-party dependencies are required for local CLI or MCP mode (Python 3.9+ standard library only).
-
-```bash
-# Run default Show HN & Ask HN scan for AI agent / MCP / devtools
-python3 -B -m src.main
-
-# Scan B2B pain points + competitor mentions and export JSON + HN_TREND_BRIEF.md
-python3 -B -m src.main \
-  --queries "workflow automation,alternative to" \
-  --competitors "zapier,n8n" \
-  --feed-types "ask_hn,show_hn,comment" \
-  --time-window-hours 720 \
-  --min-points 5 \
-  --include-top-comments \
-  --sort-by pain_score_desc \
-  --format markdown \
-  --output-json ./out/hn_signals.json \
-  --output-md ./out/HN_TREND_BRIEF.md
-```
-
----
-
-## MCP Server Integration (JSON-RPC 2.0 over stdio)
-
-Start the MCP server directly:
-
-```bash
-python3 -B -m src.main --mcp
-```
-
-Example MCP client configuration (Claude Desktop / Cursor / Windsurf):
-
-```json
-{
-  "mcpServers": {
-    "hn-signal-radar": {
-      "command": "python3",
-      "args": ["-B", "-m", "src.main", "--mcp"],
-      "cwd": "/path/to/hn-signal-radar-mcp"
-    }
-  }
-}
-```
-
-### Exposed MCP Tools
-
-- `scan_hn_signals`: Scans Hacker News via official Algolia HN Search API v1 and returns Zero-PII scored signals, pain-point triggers, competitor mentions, and PPE billing telemetry.
-- `get_hn_trend_brief`: Generates `HN_TREND_BRIEF.md` executive Markdown brief for founders, PMs, and GTM agents.
-- `list_hn_sources_and_taxonomy`: Returns static metadata for official `hn.algolia.com/api/v1` endpoints, Zero-PII policy, and SSRF allowlist.
-
-### Exposed MCP Resources
-
-- `hn-radar://sources`: JSON catalog of official Algolia HN endpoints and security policies.
-- `hn-radar://pricing`: JSON Pay-Per-Event pricing schedule.
+- **Tools:** `scan_hn_signals`, `get_hn_trend_brief`, `list_hn_sources_and_taxonomy`
+- **Resources:** `hn-radar://sources`, `hn-radar://pricing`
+- **Output Artifacts:** Apify Dataset (`items`), Key-Value Store `OUTPUT`, Key-Value Store `HN_TREND_BRIEF.md`.
 
 ---
 
 ## Testing
-
-Run the full offline unit test suite:
 
 ```bash
 python3 -B -m unittest discover -s tests -v
@@ -177,7 +168,7 @@ python3 -B -m unittest discover -s tests -v
 
 ## Upgrade to Production Automation, White-Label Packs & 24×7 Hosted MCP
 
-- **Vertical Toolkit:** [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 production Python stdlib & TypeScript MCP server templates (`stdio` + Streamable HTTP) with SSRF allowlisting, Zero-PII scrubbing, and PPE budget guards.
-- **Full 10-in-1 Engineering, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock the [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
-- **Automated GitHub CI/CD PR Blocking Gate:** Enforce OpenAPI diffs, security headers, `llms.txt`, and SSRF checks on every PR with [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate).
+- **Vertical Toolkit:** [**MCP Production Starter Kit ($29 Starter / $49 Pro)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript MCP server templates (`stdio` + Streamable HTTP) with SSRF allowlisting, Zero-PII scrubbing, and PPE budget guards ([**White-Label PDF Preview**](https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html) — `Cmd/Ctrl+P`).
+- **Full 10-in-1 Engineering, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
+- **Automated GitHub CI/CD PR Blocking Gate:** Install [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate) ([Source](https://github.com/allengoldon/devpulse-ai-ready-pr-gate)).
 - **24×7 Hosted Cloud MCP & Apify Store:** Run zero-config scheduled jobs on [Apify Store (`devpulse_labs/hn-signal-radar-mcp`)](https://apify.com/devpulse_labs/hn-signal-radar-mcp) or wire Claude Desktop, Cursor, and Windsurf directly to [`https://mcp.apify.com/?actors=devpulse_labs/hn-signal-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/hn-signal-radar-mcp) · [GitHub Source](https://github.com/allengoldon/hn-signal-radar-mcp).
